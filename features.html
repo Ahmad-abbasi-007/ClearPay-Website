@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearPay - Features</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Same header as index -->
+    </header>
+
+    <main>
+        <section class="container" style="padding: 4rem 0;">
+            <h1 class="reveal">All Features</h1>
+            <div class="flex-row" style="margin: 2rem 0; display: flex; gap: 1rem; flex-wrap: wrap;" id="filter-buttons">
+                <button class="btn btn--primary filter-btn active" data-filter="all">All</button>
+                <button class="btn btn--outline filter-btn" data-filter="payments">Payments</button>
+                <button class="btn btn--outline filter-btn" data-filter="security">Security</button>
+            </div>
+            <div class="grid" id="features-grid">
+                <!-- JS will populate this -->
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

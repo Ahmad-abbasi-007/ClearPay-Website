@@ -1,0 +1,123 @@
+/* 1. DESIGN TOKENS */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-light: #f8fafc;
+    --bg-dark: #0f172a;
+    --text-light: #1e293b;
+    --text-dark: #f1f5f9;
+    --text-muted-light: #64748b;
+    --text-muted-dark: #94a3b8;
+    --surface-light: #ffffff;
+    --surface-dark: #1e293b;
+    --border-light: #e2e8f0;
+    --border-dark: #334155;
+    --radius: 12px;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --font: system-ui, -apple-system, sans-serif;
+}
+
+/* LIGHT MODE (Default) */
+body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    font-family: var(--font);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* DARK MODE OVERRIDE */
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Global */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+a { text-decoration: none; color: var(--primary); }
+ul { list-style: none; }
+
+/* 2. NAVBAR (Flexbox + Responsive) */
+.header {
+    background: var(--surface-light);
+    box-shadow: var(--shadow);
+    position: sticky; top: 0; z-index: 100;
+    transition: background 0.3s;
+}
+body.dark-mode .header { background: var(--surface-dark); }
+
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 70px;
+}
+.navbar__logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.navbar__menu { display: flex; gap: 2rem; align-items: center; }
+.navbar__link { color: var(--text-light); font-weight: 500; }
+body.dark-mode .navbar__link { color: var(--text-dark); }
+.navbar__link.active { color: var(--primary); font-weight: 700; }
+
+/* Mobile Toggle */
+.navbar__toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-light); }
+body.dark-mode .navbar__toggle { color: var(--text-dark); }
+
+/* Theme Toggle Button */
+.theme-btn { background: none; border: 2px solid var(--primary); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: var(--radius); cursor: pointer; font-weight: bold; }
+
+/* 3. HERO SECTION */
+.hero { padding: 6rem 0; text-align: center; }
+.hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.25rem; color: var(--text-muted-light); max-width: 600px; margin: 0 auto 2rem; }
+body.dark-mode .hero p { color: var(--text-muted-dark); }
+
+/* 4. BUTTONS */
+.btn {
+    display: inline-block; padding: 0.75rem 1.5rem; border-radius: var(--radius);
+    font-weight: 600; cursor: pointer; border: none; transition: 0.2s;
+}
+.btn--primary { background: var(--primary); color: white; }
+.btn--primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn--outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn--outline:hover { background: var(--primary); color: white; }
+
+/* 5. CARDS & GRID */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 3rem 0; }
+.card { background: var(--surface-light); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); transition: 0.3s; }
+body.dark-mode .card { background: var(--surface-dark); }
+.card h3 { margin-bottom: 1rem; color: var(--primary); }
+
+/* 6. ANIMATIONS (IntersectionObserver Reveal) */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* 7. FORMS */
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+.form-group input, .form-group textarea {
+    width: 100%; padding: 0.75rem; border: 1px solid var(--border-light); border-radius: var(--radius);
+    background: var(--surface-light); color: var(--text-light);
+}
+body.dark-mode .form-group input, body.dark-mode .form-group textarea {
+    background: var(--surface-dark); border-color: var(--border-dark); color: var(--text-dark);
+}
+.error-msg { color: #ef4444; font-size: 0.875rem; display: none; margin-top: 0.25rem; }
+.form-group.has-error input { border-color: #ef4444; }
+.form-group.has-error .error-msg { display: block; }
+
+/* 8. PRICING CALCULATOR */
+.calculator { background: var(--surface-light); padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow); max-width: 500px; margin: 0 auto; }
+body.dark-mode .calculator { background: var(--surface-dark); }
+.calc-output { font-size: 2rem; font-weight: bold; color: var(--primary); margin-top: 1rem; }
+
+/* 9. RESPONSIVE (Mobile first - Media Queries) */
+@media (max-width: 768px) {
+    .navbar__menu {
+        display: none; flex-direction: column; position: absolute;
+        top: 70px; left: 0; width: 100%; background: var(--surface-light);
+        padding: 2rem; box-shadow: var(--shadow);
+    }
+    body.dark-mode .navbar__menu { background: var(--surface-dark); }
+    .navbar__menu.active { display: flex; }
+    .navbar__toggle { display: block; }
+    .hero h1 { font-size: 2rem; }
+}

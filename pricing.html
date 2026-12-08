@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearPay - Pricing</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <!-- Same header as index -->
+    </header>
+
+    <main>
+        <section class="container" style="padding: 4rem 0;">
+            <h1 class="reveal">Simple Pricing</h1>
+            <p class="reveal">Calculate your monthly cost based on transactions.</p>
+            
+            <div class="calculator reveal">
+                <div class="form-group">
+                    <label for="transactions">Number of Monthly Transactions:</label>
+                    <input type="number" id="transactions" value="100" min="0">
+                </div>
+                <p>Estimated Monthly Cost:</p>
+                <div class="calc-output" id="calc-output">$10.00</div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
